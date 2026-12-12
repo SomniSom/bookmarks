@@ -10,7 +10,7 @@ ARG TARGETARCH=amd64
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -trimpath -ldflags="-s -w" -o /out/bookmarks ./cmd/bookmarks
 
-FROM alpine:3.24 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates
 
 FROM scratch
